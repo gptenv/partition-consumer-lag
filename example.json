@@ -1,0 +1,48 @@
+{
+  "request": {
+    "partitions": [
+      {
+        "id": "late",
+        "first_available": 10,
+        "next_published": 25,
+        "next_consume": 7
+      },
+      {
+        "id": "current",
+        "first_available": 20,
+        "next_published": 25,
+        "next_consume": 23
+      },
+      {
+        "id": "unknown",
+        "first_available": 0,
+        "next_published": 45,
+        "next_consume": null
+      }
+    ]
+  },
+  "result": {
+    "known_pending_records": "17",
+    "expired_records": "3",
+    "partitions": [
+      {
+        "id": "late",
+        "status": "retention_gap",
+        "pending": "15",
+        "expired": "3"
+      },
+      {
+        "id": "current",
+        "status": "within_retention",
+        "pending": "2",
+        "expired": "0"
+      },
+      {
+        "id": "unknown",
+        "status": "no_checkpoint",
+        "pending": null,
+        "expired": null
+      }
+    ]
+  }
+}
